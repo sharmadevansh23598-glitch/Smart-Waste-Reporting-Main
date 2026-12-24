@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% block title %}Team · SmartWaste{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <span class="eyebrow">Project team</span>
+  <h1>Who built SmartWaste 2.0</h1>
+  <p>An MCA major project combining software engineering, machine learning and geospatial analytics.</p>
+</section>
+
+<section class="section section-tight">
+  <div class="grid grid-3 container wide">
+    <div class="card card-pad text-center">
+      <div class="auth-logo">AI</div>
+      <h3>Machine Learning</h3>
+      <p class="muted">Complaint classification, urgency prediction, TF-IDF duplicate
+      detection, model training with cross-validation and hold-out evaluation.</p>
+    </div>
+    <div class="card card-pad text-center">
+      <div class="auth-logo">GEO</div>
+      <h3>Geospatial Analytics</h3>
+      <p class="muted">Haversine DBSCAN hotspot detection, Leaflet visualisation,
+      distance-aware duplicate scoring and area-level breakdowns.</p>
+    </div>
+    <div class="card card-pad text-center">
+      <div class="auth-logo">WEB</div>
+      <h3>Full-stack Engineering</h3>
+      <p class="muted">Flask application factory, SQLite migrations, CSRF-secured forms,
+      audit logging, notification workflow and the decision-support console.</p>
+    </div>
+  </div>
+
+  <div class="card card-pad mid mt-3">
+    <span class="eyebrow">Academic context</span>
+    <h3>MCA Major Project</h3>
+    <p class="muted">SmartWaste 2.0 — <b>AI-Driven Urban Waste Management and Predictive
+    Decision Support System</b>. The project demonstrates an end-to-end applied-ML system:
+    data annotation, model training and evaluation, real-time inference inside a web
+    workflow, geospatial analytics, forecasting, explainability and operator-facing
+    decision support - with security and auditability treated as first-class requirements.</p>
+    <div class="feature-tags mt-2">
+      <span class="feature-tag">Flask</span>
+      <span class="feature-tag">scikit-learn</span>
+      <span class="feature-tag">NLTK</span>
+      <span class="feature-tag">pandas</span>
+      <span class="feature-tag">SQLite</span>
+      <span class="feature-tag">Chart.js</span>
+      <span class="feature-tag">Leaflet</span>
+    </div>
+  </div>
+
+  <div class="hero-actions centered mt-3">
+    <a class="btn btn-primary" href="{{ url_for('public.contact') }}">Contact the team</a>
+    <a class="btn btn-ghost" href="{{ url_for('public.about') }}">Read about the project</a>
+  </div>
+</section>
+{% endblock %}

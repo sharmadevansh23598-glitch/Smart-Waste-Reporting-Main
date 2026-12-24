@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Login · SmartWaste{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-logo">♻</div>
+    <span class="eyebrow">Welcome back</span>
+    <h1>Sign in to SmartWaste</h1>
+    <p class="muted">Citizens track their complaints; administrators get the decision-support console.</p>
+
+    <form method="post" action="{{ url_for('auth.login') }}" class="mt-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="field">Email or username
+        <input name="username" required autocomplete="username" placeholder="you@example.com or admin">
+      </label>
+      <label class="field">Password
+        <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Sign in →</button>
+    </form>
+
+    <p class="switch">New here? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+    <div class="mini-note mt-2">
+      <b>Administrator:</b> sign in with the ADMIN_USERNAME / ADMIN_PASSWORD set in your
+      environment. Failed attempts are throttled and written to the audit log.
+    </div>
+  </div>
+</section>
+{% endblock %}

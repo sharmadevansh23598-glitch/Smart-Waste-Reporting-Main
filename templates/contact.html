@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% block title %}Contact · SmartWaste{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <span class="eyebrow">Get in touch</span>
+  <h1>Contact the SmartWaste team</h1>
+  <p>Questions about the project, a partnership with your municipality, or feedback on the platform?</p>
+</section>
+
+<section class="section section-tight">
+<div class="form-layout narrower">
+  <aside class="side-card">
+    <h2>Contact information</h2>
+    <p>Messages sent here are stored in the platform and reviewed by administrators.</p>
+    <div class="side-item"><i>✉</i><span><b>support@smartwaste.demo</b><small>General enquiries &amp; support</small></span></div>
+    <div class="side-item"><i>◎</i><span><b>Municipal Corporation Demo</b><small>India</small></span></div>
+    <div class="side-item"><i>◷</i><span><b>Mon–Sat · 9:00–18:00</b><small>Response within one working day</small></span></div>
+    <div class="side-item"><i>★</i><span><b>Project scope</b><small>AI classification · NLP duplicates · DBSCAN hotspots · Forecasting</small></span></div>
+  </aside>
+
+  <div class="form-card">
+    <div class="form-head">
+      <div><span class="eyebrow">Send a message</span><h2>Contact form</h2></div>
+      <span class="step-index">✉</span>
+    </div>
+    <form method="post" action="{{ url_for('public.contact') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field-row">
+        <label class="field">Your name
+          <input name="name" required maxlength="80" placeholder="Full name">
+        </label>
+        <label class="field">Email address
+          <input name="email" type="email" required placeholder="you@example.com">
+        </label>
+      </div>
+      <label class="field">Subject
+        <input name="subject" required maxlength="150" placeholder="What is this about?">
+      </label>
+      <label class="field">Message
+        <textarea name="message" required minlength="10" maxlength="3000" class="ta-lg" placeholder="Write your message…"></textarea>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Send message →</button>
+      <small class="privacy-note">🔒 Used only to reply to your enquiry.</small>
+    </form>
+  </div>
+</div>
+</section>
+{% endblock %}
